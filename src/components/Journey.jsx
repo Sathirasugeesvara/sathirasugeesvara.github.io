@@ -147,7 +147,7 @@ export default function Journey() {
   const visibleCertificates = expanded ? certificates : certificates.slice(0, INITIAL_CERT_COUNT)
 
   return (
-    <section id="journey" className="py-20 md:py-28 border-t border-base-border">
+    <section id="journey" className="py-20 md:py-28">
       <div className="section">
         <Reveal>
           <div className="flex items-center gap-3 mb-10">
@@ -155,19 +155,19 @@ export default function Journey() {
             <span className="h-px w-10 bg-accent/50" />
           </div>
 
-          <div className="mb-12">
+          <div className="mb-8 md:mb-12 border-l-2 border-accent pl-4 md:border-l-0 md:pl-0">
             <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink">
               My Experience
             </h2>
-            <p className="mt-2 text-ink-muted">
-              A snapshot of my journey, certifications, community work, and leadership.
+            <p className="mt-2 text-sm md:text-base text-ink-muted">
+              My journey, certifications, societies and blog.
             </p>
           </div>
         </Reveal>
 
         <Reveal delay={0.1}>
           <div className="w-full">
-            <div className="grid grid-cols-4 gap-2 sm:flex sm:min-w-max sm:items-center sm:gap-3">
+            <div className="grid grid-cols-2 gap-3 sm:flex sm:min-w-max sm:items-center sm:gap-3">
               {tabs.map(({ id, label, icon: Icon }) => {
                 const isActive = activeTab === id
 
@@ -178,20 +178,20 @@ export default function Journey() {
                     onClick={() => setActiveTab(id)}
                     title={label}
                     aria-label={label}
-                    className={`group inline-flex shrink-0 items-center justify-center gap-2.5 rounded-xl border py-2.5 px-2 sm:px-4 sm:py-2 text-sm font-medium transition-all duration-200 ${isActive
+                    className={`group flex min-h-[96px] shrink-0 flex-col items-center justify-center gap-2.5 rounded-2xl border px-3 py-4 text-sm font-medium transition-all duration-200 sm:inline-flex sm:min-h-0 sm:flex-row sm:rounded-xl sm:px-4 sm:py-2 ${isActive
                         ? 'border-accent bg-accent/15 text-accent shadow-[0_0_15px_rgba(53,199,193,0.18)]'
                         : 'border-base-border bg-base-panel text-ink hover:border-accent/40 hover:bg-base-raised'
                       }`}
                   >
                     <span
-                      className={`flex h-8 w-8 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-lg transition-all duration-200 ${isActive
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-all duration-200 sm:h-7 sm:w-7 sm:rounded-lg ${isActive
                           ? 'bg-accent text-[#070B10] shadow-[0_0_10px_rgba(53,199,193,0.3)]'
                           : 'bg-[#142f34] border border-accent/25 text-accent group-hover:bg-accent group-hover:text-[#070B10]'
                         }`}
                     >
-                      <Icon className="text-[17px] sm:text-[14px] text-inherit" />
+                      <Icon className="text-xl sm:text-[14px] text-inherit" />
                     </span>
-                    <span className={`hidden sm:inline ${isActive ? 'font-semibold text-accent' : 'text-ink group-hover:text-ink'}`}>
+                    <span className={`text-xs sm:text-sm ${isActive ? 'font-semibold text-accent' : 'text-ink-faint group-hover:text-ink'}`}>
                       {label}
                     </span>
                   </button>

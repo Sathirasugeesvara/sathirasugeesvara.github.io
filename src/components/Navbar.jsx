@@ -8,7 +8,6 @@ import {
   HiHome,
   HiMail,
   HiMenu,
-  HiUser,
   HiX,
 } from 'react-icons/hi'
 import profile from '../data/profile'
@@ -16,13 +15,14 @@ import profile from '../data/profile'
 const links = [
   { href: '#home', label: 'Home', id: 'home', icon: HiHome },
   { href: '#projects', label: 'Projects', id: 'projects', icon: HiCollection },
-  { href: '#about', label: 'About', id: 'about', icon: HiUser },
   { href: '#skills', label: 'Skills', id: 'skills', icon: HiCode },
   { href: '#journey', label: 'Experience', mobileLabel: 'Exp', id: 'journey', icon: HiBriefcase },
   { href: '#contact', label: 'Contact', id: 'contact', icon: HiMail },
 ]
 
-export default function Navbar() {
+const mobileLinks = links
+
+export default function Navbar({ onDownloadCv }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('home')
@@ -44,26 +44,27 @@ export default function Navbar() {
 
   // Track the active section
   useEffect(() => {
-    const targets = links
-      .map((link) => document.getElementById(link.id))
-      .filter(Boolean)
-
-    if (!targets.length) return
-
     const updateActiveSection = () => {
+      const sectionLinks = window.matchMedia('(max-width: 767px)').matches
+        ? mobileLinks
+        : links
+      const sectionIds = sectionLinks.flatMap((link) => (
+        link.id === 'home' ? ['home', 'about'] : [link.id]
+      ))
+      const targets = sectionIds
+        .map((id) => document.getElementById(id))
+        .filter(Boolean)
+
+      if (!targets.length) return
+
       const scrollPosition = window.scrollY + window.innerHeight * 0.35
       let current = 'home'
-      let currentDistance = Number.POSITIVE_INFINITY
 
       targets.forEach((target) => {
         const top = target.offsetTop
-        const distance = Math.abs(top - scrollPosition)
-
-        if (distance < currentDistance) {
-          currentDistance = distance
-          current = target.id
-        }
+        if (top <= scrollPosition) current = target.id
       })
+      if (current === 'about') current = 'home'
 
       if (pendingMobileSection.current && pendingMobileSection.current !== current) return
       pendingMobileSection.current = null
@@ -133,7 +134,7 @@ export default function Navbar() {
         className={`fixed inset-x-0 top-0 z-50 hidden px-4 pt-4 md:block md:px-8 md:pt-5
           transition-all duration-300 ${
             scrolled
-              ? 'bg-[#080d12]/80 py-1 shadow-lg shadow-black/20 backdrop-blur-2xl'
+              ? 'bg-[#0B0D12]/90 py-1 shadow-lg shadow-black/20 backdrop-blur-2xl'
               : 'bg-transparent'
           }`}
       >
@@ -144,10 +145,10 @@ export default function Navbar() {
             aria-label="SS - Home"
             className="flex h-12 w-14 shrink-0 items-center justify-center
               rounded-2xl border border-white/15
-              bg-[#080d12]/80 backdrop-blur-2xl
+              bg-[#0B0D12]/85 backdrop-blur-2xl
               shadow-lg shadow-black/25
               transition-all duration-300
-              hover:border-accent/60 hover:bg-[#101820]"
+              hover:border-accent/60 hover:bg-[#1C222C]"
           >
             <span
               className="bg-gradient-to-br from-white via-ink to-accent
@@ -162,7 +163,7 @@ export default function Navbar() {
             aria-label="Main navigation"
             className="hidden md:flex items-center gap-1
               rounded-full border border-white/15
-              bg-[#171923]/90 p-1.5
+              bg-[#141820]/90 p-1.5
               shadow-xl shadow-black/30
               backdrop-blur-2xl"
           >
@@ -188,11 +189,12 @@ export default function Navbar() {
 
           <a
             href={profile.resumeUrl}
-            download
+            download="sathira_cv.pdf"
+            onClick={onDownloadCv}
             className="hidden md:inline-flex shrink-0
               items-center justify-center
               rounded-full border border-accent/50
-              bg-[#080d12]/85 px-5 py-3
+              bg-[#0B0D12]/90 px-5 py-3
               font-display text-sm font-medium text-accent
               shadow-lg shadow-black/25 backdrop-blur-2xl
               transition-all duration-300
@@ -208,7 +210,7 @@ export default function Navbar() {
         aria-label="Mobile quick navigation"
         className="mobile-quick-nav md:hidden"
       >
-        {links.map((link) => {
+        {mobileLinks.map((link) => {
           const Icon = link.icon
           const isActive = active === link.id
           const isBouncing = bounce.id === link.id

@@ -5,15 +5,15 @@ export default {
     extend: {
       colors: {
         base: {
-          DEFAULT: '#070B10',
-          panel: '#0E141B',
-          raised: '#131B24',
-          border: '#1E2A33',
+          DEFAULT: '#0B0D12',
+          panel: '#141820',
+          raised: '#1C222C',
+          border: '#303846',
         },
         ink: {
-          DEFAULT: '#E8EDF2',
-          muted: '#8B98A5',
-          faint: '#5B6672',
+          DEFAULT: '#F1F5F9',
+          muted: '#A8B3BF',
+          faint: '#738090',
         },
         accent: {
           DEFAULT: '#35C7C1',

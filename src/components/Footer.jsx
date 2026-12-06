@@ -2,10 +2,10 @@ import { FaGithub, FaLinkedin, FaWhatsapp, FaFacebook, FaTiktok, FaInstagram } f
 import { HiOutlineMail, HiOutlineDocumentText } from 'react-icons/hi'
 import profile from '../data/profile'
 
-export default function Footer() {
+export default function Footer({ onDownloadCv }) {
   const year = new Date().getFullYear()
   return (
-    <footer className="mobile-nav-clearance border-t border-base-border pt-6 pb-24 md:py-10">
+    <footer className="mobile-nav-clearance pt-6 pb-24 md:py-10">
       <div className="section flex flex-col md:flex-row items-center md:items-start justify-between gap-8 text-center md:text-left">
         {/* logo + name + tagline */}
         <div className="flex items-center gap-4">
@@ -27,7 +27,7 @@ export default function Footer() {
           <a href={profile.socials.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors"><FaInstagram /></a>
           <a href={profile.socials.tiktok} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors"><FaTiktok /></a>
           <a href={profile.socials.email} className="hover:text-accent transition-colors"><HiOutlineMail /></a>
-          <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors" title="Download CV"><HiOutlineDocumentText /></a>
+          <a href={profile.resumeUrl} download="sathira_cv.pdf" onClick={onDownloadCv} className="hover:text-accent transition-colors" title="Download CV"><HiOutlineDocumentText /></a>
         </div>
 
         {/* copyright */}

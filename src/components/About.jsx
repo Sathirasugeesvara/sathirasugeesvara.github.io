@@ -5,7 +5,7 @@ import ImageLoader from './ImageLoader'
 
 export default function About() {
   return (
-    <section id="about" className="py-20 md:py-28 border-t border-base-border">
+    <section id="about" className="py-20 md:py-28">
       <div className="section">
         <Reveal>
           <div className="flex items-center gap-3 mb-10">

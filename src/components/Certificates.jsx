@@ -12,7 +12,7 @@ export default function Certificates() {
   const visible = expanded ? certificates : certificates.slice(0, INITIAL_COUNT)
 
   return (
-    <section id="certificates" className="py-20 md:py-28 border-t border-base-border">
+    <section id="certificates" className="py-20 md:py-28">
       <div className="section">
         <Reveal>
           <p className="text-accent font-display text-sm mb-3">Certifications</p>

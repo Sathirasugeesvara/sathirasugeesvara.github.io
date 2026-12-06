@@ -2,17 +2,26 @@ import { motion } from 'framer-motion'
 import {
   SiC,
   SiCss,
+  SiDocker,
+  SiExpress,
+  SiFigma,
+  SiFirebase,
   SiGit,
+  SiGooglesheets,
   SiHtml5,
   SiJavascript,
   SiMongodb,
   SiMysql,
+  SiNodedotjs,
   SiOpenjdk,
   SiPhp,
+  SiPostman,
   SiPython,
   SiReact,
+  SiSpringboot,
   SiTailwindcss,
   SiTypescript,
+  SiVercel,
   SiVite,
 } from 'react-icons/si'
 import skills from '../data/skills'
@@ -21,23 +30,32 @@ import Reveal from './Reveal'
 const skillIcons = {
   SiC,
   SiCss,
+  SiDocker,
+  SiExpress,
+  SiFigma,
+  SiFirebase,
   SiGit,
+  SiGooglesheets,
   SiHtml5,
   SiJavascript,
   SiMongodb,
   SiMysql,
+  SiNodedotjs,
   SiOpenjdk,
   SiPhp,
+  SiPostman,
   SiPython,
   SiReact,
+  SiSpringboot,
   SiTailwindcss,
   SiTypescript,
+  SiVercel,
   SiVite,
 }
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-20 md:py-28 border-t border-base-border">
+    <section id="skills" className="py-20 md:py-28">
       <div className="section">
         <Reveal>
           <div className="flex items-center gap-3 mb-10">

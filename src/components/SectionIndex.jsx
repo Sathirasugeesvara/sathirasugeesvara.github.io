@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 
 const sections = [
   { id: 'home', num: '01' },
-  { id: 'projects', num: '02' },
-  { id: 'about', num: '03' },
+  { id: 'about', num: '02' },
+  { id: 'projects', num: '03' },
   { id: 'skills', num: '04' },
   { id: 'journey', num: '05' },
   { id: 'contact', num: '06' },

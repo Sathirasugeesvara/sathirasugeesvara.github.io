@@ -2,9 +2,7 @@ import { motion } from 'framer-motion'
 import { HiOutlineBriefcase, HiOutlineDownload, HiOutlineLocationMarker, HiArrowRight } from 'react-icons/hi'
 import profile from '../data/profile'
 import ImageLoader from './ImageLoader'
-import DeveloperStatus from './DeveloperStatus'
-
-export default function Hero({ onOpenTerminal }) {
+export default function Hero({ onDownloadCv }) {
   const roleParts = profile.role.split('|').map((part) => part.trim())
 
   return (
@@ -33,11 +31,11 @@ export default function Hero({ onOpenTerminal }) {
           transition={{ duration: 0.6, ease: 'easeOut' }}
           className="hero-copy max-w-xl xl:ml-[clamp(0px,7.2vw,114px)]"
         >
-          <p className="hero-eyebrow flex items-center gap-2 font-display text-xs tracking-wide text-accent">
+          <p className="hero-eyebrow flex items-center gap-2 font-display text-xs tracking-wide text-[#35C7C1]">
             {profile.eyebrow.map((w, i) => (
               <span key={w} className="flex items-center gap-2">
                 {w.toUpperCase()}
-                {i < profile.eyebrow.length - 1 && <span className="h-1 w-1 rounded-full bg-accent" />}
+                {i < profile.eyebrow.length - 1 && <span className="h-1 w-1 rounded-full bg-[#35C7C1]" />}
               </span>
             ))}
           </p>
@@ -58,7 +56,7 @@ export default function Hero({ onOpenTerminal }) {
             <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 font-display text-sm font-medium text-base hover:bg-accent-bright transition-colors active:scale-95 sm:px-6">
               View my work <HiArrowRight />
             </a>
-            <a href={profile.resumeUrl} download className="inline-flex items-center gap-2 rounded-full border border-accent/50 px-5 py-3 font-display text-sm text-ink hover:bg-accent/10 transition-colors active:scale-95 sm:px-6">
+            <a href={profile.resumeUrl} download="sathira_cv.pdf" onClick={onDownloadCv} className="inline-flex items-center gap-2 rounded-full border border-accent/50 px-5 py-3 font-display text-sm text-ink hover:bg-accent/10 transition-colors active:scale-95 sm:px-6">
               <HiOutlineDownload />
               Download resume
             </a>
@@ -76,7 +74,6 @@ export default function Hero({ onOpenTerminal }) {
             </span>
           </div>
         </motion.div>
-        <DeveloperStatus onOpenTerminal={onOpenTerminal} />
       </div>
     </section>
   )

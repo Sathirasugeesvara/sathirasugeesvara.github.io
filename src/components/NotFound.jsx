@@ -1,5 +1,3 @@
-import PortfolioTerminal from './PortfolioTerminal'
-
 const links = [
   { href: '/#home', label: 'Home' },
   { href: '/#projects', label: 'Projects' },
@@ -14,9 +12,8 @@ export default function NotFound() {
         <p className="not-found-page__eyebrow">404 / ROUTE NOT FOUND</p>
         <h1>This page wandered off.</h1>
         <p className="not-found-page__description">
-          Nothing lives at <code>{window.location.pathname}</code>. Try a terminal command or use a shortcut below.
+          Nothing lives at <code>{window.location.pathname}</code>. Use a shortcut below to continue.
         </p>
-        <PortfolioTerminal />
         <nav className="not-found-page__links" aria-label="Suggested pages">
           {links.map((link) => (
             <a key={link.href} href={link.href}>{link.label}</a>
