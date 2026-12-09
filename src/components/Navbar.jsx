@@ -5,12 +5,15 @@ import {
   HiBriefcase,
   HiCode,
   HiCollection,
+  HiCog,
   HiHome,
   HiMail,
   HiMenu,
   HiX,
 } from 'react-icons/hi'
 import profile from '../data/profile'
+import SeasonalIndicator from '../seasonal/SeasonalIndicator'
+import { useSeasonalTheme } from '../seasonal/SeasonalProvider'
 
 const links = [
   { href: '#home', label: 'Home', id: 'home', icon: HiHome },
@@ -22,7 +25,8 @@ const links = [
 
 const mobileLinks = links
 
-export default function Navbar({ onDownloadCv }) {
+export default function Navbar({ onDownloadCv, onToggleSettings, settingsOpen }) {
+  const { activeConfig } = useSeasonalTheme()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('home')
@@ -130,8 +134,11 @@ export default function Navbar({ onDownloadCv }) {
 
   return (
     <>
+      <div className="seasonal-ticker-slot">
+        <SeasonalIndicator />
+      </div>
       <header
-        className={`fixed inset-x-0 top-0 z-50 hidden px-4 pt-4 md:block md:px-8 md:pt-5
+        className={`fixed inset-x-0 ${activeConfig ? 'top-[28px]' : 'top-0'} z-50 hidden px-4 pt-4 md:block md:px-8 md:pt-5
           transition-all duration-300 ${
             scrolled
               ? 'bg-[#0B0D12]/90 py-1 shadow-lg shadow-black/20 backdrop-blur-2xl'
@@ -185,6 +192,21 @@ export default function Navbar({ onDownloadCv }) {
                 {link.label}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={onToggleSettings}
+              data-settings-trigger
+              aria-expanded={settingsOpen}
+              aria-controls="festival-settings-panel"
+              className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full
+                px-3.5 py-2.5 lg:px-4 font-display text-sm transition-all duration-300 ${
+                  settingsOpen
+                    ? 'bg-accent text-base shadow-md shadow-accent/20'
+                    : 'text-ink hover:bg-white/10 hover:text-white'
+                }`}
+            >
+              Settings
+            </button>
           </nav>
 
           <a
@@ -280,6 +302,23 @@ export default function Navbar({ onDownloadCv }) {
             </a>
           )
         })}
+        <button
+          type="button"
+          onClick={onToggleSettings}
+          data-settings-trigger
+          aria-label="Open settings"
+          aria-expanded={settingsOpen}
+          aria-controls="festival-settings-panel"
+          className={`mobile-quick-nav__item${settingsOpen ? ' mobile-quick-nav__item--active' : ''}`}
+        >
+          <span className="mobile-quick-nav__icon-wrap">
+            <HiCog size={19} aria-hidden="true" />
+          </span>
+          <span className="mobile-quick-nav__label">Settings</span>
+          <span className="mobile-quick-nav__indicator-slot" aria-hidden="true">
+            {settingsOpen && <span className="mobile-quick-nav__indicator" />}
+          </span>
+        </button>
       </nav>
     </>
   )

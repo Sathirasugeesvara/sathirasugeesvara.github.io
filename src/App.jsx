@@ -14,11 +14,15 @@ import ComputerCursor from './components/ComputerCursor'
 import NotFound from './components/NotFound'
 import CvDownloadOverlay from './components/CvDownloadOverlay'
 import profile from './data/profile'
+import SeasonalEffects from './seasonal/SeasonalEffects'
+import FestivalController from './seasonal/FestivalController'
+import EasterEggs from './seasonal/EasterEggs'
 
 const MIN_CV_DOWNLOAD_ANIMATION_TIME = 1000
 
 export default function App() {
   const [cvDownload, setCvDownload] = useState(null)
+  const [festivalSettingsOpen, setFestivalSettingsOpen] = useState(false)
   const isDownloadingCv = useRef(false)
   const isNotFound = window.location.pathname !== '/' && window.location.pathname !== '/index.html'
 
@@ -87,6 +91,12 @@ export default function App() {
   return (
     <div className="min-h-screen bg-base">
       <PageLoader />
+      <SeasonalEffects />
+      <FestivalController
+        open={festivalSettingsOpen}
+        onOpenChange={setFestivalSettingsOpen}
+      />
+      <EasterEggs />
       <ComputerCursor />
       <AnimatePresence>
         {cvDownload && (
@@ -102,7 +112,11 @@ export default function App() {
         <NotFound />
       ) : (
         <>
-          <Navbar onDownloadCv={downloadCv} />
+          <Navbar
+            onDownloadCv={downloadCv}
+            onToggleSettings={() => setFestivalSettingsOpen((current) => !current)}
+            settingsOpen={festivalSettingsOpen}
+          />
           <SectionIndex />
           <main>
             <Hero onDownloadCv={downloadCv} />

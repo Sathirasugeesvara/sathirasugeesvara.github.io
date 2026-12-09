@@ -3,7 +3,6 @@ import { HiOutlineMail, HiOutlineDocumentText } from 'react-icons/hi'
 import profile from '../data/profile'
 
 export default function Footer({ onDownloadCv }) {
-  const year = new Date().getFullYear()
   return (
     <footer className="mobile-nav-clearance pt-6 pb-24 md:py-10">
       <div className="section flex flex-col md:flex-row items-center md:items-start justify-between gap-8 text-center md:text-left">
@@ -32,7 +31,7 @@ export default function Footer({ onDownloadCv }) {
 
         {/* copyright */}
         <div className="text-sm text-ink-faint">
-          <p>© {year} {profile.name}</p>
+          <p>© 2025 {profile.name}</p>
           <p>All rights reserved.</p>
           <p>Developed by {profile.name}</p>
         </div>

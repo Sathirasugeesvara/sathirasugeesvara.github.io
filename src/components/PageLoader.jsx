@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import SeasonalLoader from '../seasonal/SeasonalLoader'
+import { useSeasonalTheme } from '../seasonal/SeasonalProvider'
 
 const MINIMUM_LOADING_TIME = 450
 const EXIT_ANIMATION_TIME = 250
@@ -6,6 +8,7 @@ const EXIT_ANIMATION_TIME = 250
 export default function PageLoader() {
   const [isVisible, setIsVisible] = useState(true)
   const [isExiting, setIsExiting] = useState(false)
+  const { activeId } = useSeasonalTheme()
 
   useEffect(() => {
     const startedAt = Date.now()
@@ -63,7 +66,8 @@ export default function PageLoader() {
       role="status"
       aria-label="Loading Sathira portfolio"
     >
-      <div className="page-loader__rings" aria-hidden="true">
+      {activeId && <SeasonalLoader />}
+      {!activeId && <div className="page-loader__rings" aria-hidden="true">
         <svg viewBox="0 0 120 120" fill="none">
           <circle
             className="page-loader__ring page-loader__ring--outer"
@@ -84,11 +88,11 @@ export default function PageLoader() {
             r="22"
           />
         </svg>
-      </div>
+      </div>}
 
-      <p className="page-loader__label" aria-hidden="true">
+      {!activeId && <p className="page-loader__label" aria-hidden="true">
         Sathira
-      </p>
+      </p>}
     </div>
   )
 }
