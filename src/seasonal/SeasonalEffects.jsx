@@ -8,7 +8,7 @@ export default function SeasonalEffects() {
   const shouldReduceMotion = useReducedMotion()
 
   useEffect(() => {
-    if (!['christmas', 'poson'].includes(activeId) || !preferences.animations || shouldReduceMotion) return
+    if (activeId !== 'christmas' || !preferences.animations || shouldReduceMotion) return
 
     const canvas = canvasRef.current
     if (!canvas) return
@@ -29,83 +29,6 @@ export default function SeasonalEffects() {
       canvas.style.width = `${width}px`
       canvas.style.height = `${height}px`
       context.setTransform(ratio, 0, 0, ratio, 0, 0)
-    }
-
-    if (activeId === 'poson') {
-      const posonIcons = ['🪷', '🏮', '🦌', '🪔', '🌕', '✨']
-      const makePosonIcon = (y = -36) => ({
-        x: Math.random() * width,
-        y,
-        vx: (Math.random() - 0.5) * 0.35,
-        speed: 0.55 + Math.random() * 0.7,
-        size: 19 + Math.random() * 9,
-        alpha: 0.72 + Math.random() * 0.24,
-        rotation: (Math.random() - 0.5) * 0.12,
-        rotationSpeed: (Math.random() - 0.5) * 0.004,
-        sway: Math.random() * Math.PI * 2,
-        swaySpeed: 0.012 + Math.random() * 0.018,
-        icon: posonIcons[Math.floor(Math.random() * posonIcons.length)],
-      })
-
-      resize()
-      const count = width < 768 ? 14 : 24
-      for (let i = 0; i < count; i += 1) {
-        particles.push(makePosonIcon(Math.random() * height))
-      }
-
-      let previousPosonTime = 0
-      const drawPoson = (time) => {
-        if (document.hidden) return
-        const delta = previousPosonTime
-          ? Math.min((time - previousPosonTime) / 16.67, 2)
-          : 1
-        previousPosonTime = time
-        context.clearRect(0, 0, width, height)
-
-        for (const particle of particles) {
-          particle.sway += particle.swaySpeed * delta
-          particle.x += (particle.vx + Math.sin(particle.sway) * 0.28) * delta
-          particle.y += particle.speed * delta
-          particle.rotation += particle.rotationSpeed * delta
-
-          if (particle.y > height + 40) {
-            Object.assign(particle, makePosonIcon())
-            continue
-          }
-
-          context.save()
-          context.translate(particle.x, particle.y)
-          context.rotate(particle.rotation)
-          context.globalAlpha = particle.alpha
-          context.font = `${particle.size}px "Apple Color Emoji", "Segoe UI Emoji", sans-serif`
-          context.textAlign = 'center'
-          context.textBaseline = 'middle'
-          context.shadowColor = 'rgba(255, 220, 150, 0.55)'
-          context.shadowBlur = 7
-          context.fillText(particle.icon, 0, 0)
-          context.restore()
-        }
-
-        frame = window.requestAnimationFrame(drawPoson)
-      }
-
-      const handlePosonVisibility = () => {
-        if (document.hidden) {
-          window.cancelAnimationFrame(frame)
-          previousPosonTime = 0
-        } else {
-          frame = window.requestAnimationFrame(drawPoson)
-        }
-      }
-
-      window.addEventListener('resize', resize)
-      document.addEventListener('visibilitychange', handlePosonVisibility)
-      frame = window.requestAnimationFrame(drawPoson)
-      return () => {
-        window.cancelAnimationFrame(frame)
-        window.removeEventListener('resize', resize)
-        document.removeEventListener('visibilitychange', handlePosonVisibility)
-      }
     }
 
     let previousTime = 0
@@ -266,7 +189,7 @@ export default function SeasonalEffects() {
   }, [activeId, preferences.animations, shouldReduceMotion])
 
   const isActive = Boolean(
-    ['christmas', 'poson'].includes(activeId) && preferences.animations && !shouldReduceMotion,
+    activeId === 'christmas' && preferences.animations && !shouldReduceMotion,
   )
   return (
     <canvas
