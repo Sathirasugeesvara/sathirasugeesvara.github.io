@@ -34,7 +34,6 @@ export default function SeasonalEffects() {
 
     if (activeId === 'christmas') {
       let previousTime = 0
-      let boostUntil = 0
 
       const makeSnowflake = (boosted = false) => {
         const depth = 0.35 + Math.random() * 1.15
@@ -51,6 +50,8 @@ export default function SeasonalEffects() {
           alpha: 0.35 + Math.random() * 0.5,
           boosted,
           life: boosted ? 300 + Math.random() * 70 : Infinity,
+          burstVelocityX: 0,
+          burstVelocityY: 0,
         }
       }
 
@@ -112,11 +113,19 @@ export default function SeasonalEffects() {
       particles.sort((first, second) => first.depth - second.depth)
 
       const onSnowBoost = () => {
-        boostUntil = performance.now() + 6500
-        const extraCount = width < 768 ? 40 : 76
+        const originX = width / 2
+        const originY = height / 2
+        const extraCount = width < 768 ? 24 : 38
         for (let i = 0; i < extraCount; i += 1) {
           const flake = makeSnowflake(true)
-          flake.y = Math.random() * height
+          const angle = Math.random() * Math.PI * 2
+          const speed = 1.2 + Math.random() * 2.8
+          flake.radius = Math.max(flake.radius * 2.2, 2.5)
+          flake.x = originX
+          flake.y = originY
+          flake.burstVelocityX = Math.cos(angle) * speed
+          flake.burstVelocityY = Math.sin(angle) * speed - 0.8
+          flake.life = 38 + Math.random() * 24
           particles.push(flake)
         }
         particles.sort((first, second) => first.depth - second.depth)
@@ -126,19 +135,24 @@ export default function SeasonalEffects() {
         if (document.hidden) return
         const delta = previousTime ? Math.min((time - previousTime) / 16.67, 2) : 1
         previousTime = time
-        const boosted = time < boostUntil
         const wind = Math.sin(time * 0.00028) * 0.42
           + Math.sin(time * 0.00073) * 0.12
-        const speedScale = boosted ? 1.48 : 1
         context.clearRect(0, 0, width, height)
 
         for (let i = particles.length - 1; i >= 0; i -= 1) {
           const flake = particles[i]
-          flake.sway += 0.012 * delta
           flake.rotation += flake.rotationSpeed * delta
-          flake.x += (wind * flake.depth + flake.drift + Math.sin(flake.sway) * 0.16) * delta
-          flake.y += flake.speed * speedScale * delta
-          if (flake.boosted) flake.life -= delta
+          if (flake.boosted) {
+            flake.x += flake.burstVelocityX * delta
+            flake.y += flake.burstVelocityY * delta
+            flake.burstVelocityX *= 0.98
+            flake.burstVelocityY += 0.08 * delta
+            flake.life -= delta
+          } else {
+            flake.sway += 0.012 * delta
+            flake.x += (wind * flake.depth + flake.drift + Math.sin(flake.sway) * 0.16) * delta
+            flake.y += flake.speed * delta
+          }
 
           if (flake.y > height + 12 || flake.x < -12 || flake.x > width + 12 || flake.life <= 0) {
             if (flake.boosted) {

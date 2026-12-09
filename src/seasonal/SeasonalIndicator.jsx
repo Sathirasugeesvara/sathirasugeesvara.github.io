@@ -53,9 +53,11 @@ export default function SeasonalIndicator() {
 
   const handleClick = () => {
     if (preferences.animations) {
-      window.dispatchEvent(new Event(
-        activeId === 'christmas' ? 'portfolio-alive-snow-boost' : 'portfolio-alive-burst',
-      ))
+      if (activeId === 'christmas') {
+        window.dispatchEvent(new Event('portfolio-alive-snow-boost'))
+      } else {
+        window.dispatchEvent(new Event('portfolio-alive-burst'))
+      }
       setIsCelebrating(true)
       window.clearTimeout(celebrationTimerRef.current)
       celebrationTimerRef.current = window.setTimeout(() => setIsCelebrating(false), 1600)

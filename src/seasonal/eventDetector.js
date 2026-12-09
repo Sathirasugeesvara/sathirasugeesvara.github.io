@@ -27,8 +27,11 @@ export function detectActiveEvent(date = new Date()) {
   const month = localDate.getMonth() + 1
   const day = localDate.getDate()
 
-  // Birthday has deliberately highest priority.
-  if (month === 2 && day === 3) return 'birthday'
+  // Birthday ranges take priority over other events.
+  const birthdayRange = LUNAR_EVENT_DATES.birthday?.[localDate.getFullYear()]
+  if (birthdayRange && isDateInRange(key, birthdayRange[0], birthdayRange[1])) {
+    return 'birthday'
+  }
 
   const fixed = [
     { id: 'new-year', month: 1, day: 1, priority: 100 },
