@@ -681,7 +681,7 @@ body {
   background: radial-gradient(circle, color-mix(in srgb, var(--season-primary, #35c7c1) 20%, transparent), transparent 68%);
   font-size: 42px;
   filter: drop-shadow(0 0 18px var(--season-primary, #35c7c1));
-  animation: seasonal-loader-glow 2.2s ease-in-out infinite;
+  animation: seasonal-loader-glow 1.8s ease-in-out infinite;
 }
 
 .seasonal-loader__snowflake {
@@ -692,6 +692,76 @@ body {
   line-height: 1;
   text-shadow: 0 0 14px rgba(220, 236, 255, 0.8);
   animation: seasonal-loader-snow-rotate 1.8s linear infinite;
+}
+
+.seasonal-loader__tree {
+  animation: seasonal-loader-icon-float 1.6s ease-in-out infinite;
+}
+
+.seasonal-loader__symbol {
+  display: inline-block;
+  transform-origin: center;
+  animation: seasonal-loader-icon-float 1.7s ease-in-out infinite;
+}
+
+.seasonal-loader__symbol--independence {
+  animation: seasonal-loader-lion-pride 1.7s ease-in-out infinite;
+}
+
+.seasonal-loader__symbol--valentines {
+  animation: seasonal-loader-heartbeat 1.25s ease-in-out infinite;
+}
+
+.seasonal-loader__symbol--avurudu {
+  animation: seasonal-loader-sun-turn 5s linear infinite;
+}
+
+.seasonal-loader__symbol--vesak {
+  transform-origin: 50% 12%;
+  animation: seasonal-loader-lantern-sway 1.8s ease-in-out infinite;
+}
+
+.seasonal-loader__symbol--poson {
+  animation: seasonal-loader-lotus-bloom 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 7px rgba(170, 120, 255, 0.55));
+}
+
+.seasonal-loader__symbol--esala {
+  animation: seasonal-loader-elephant-sway 1.7s ease-in-out infinite;
+}
+
+.seasonal-loader__symbol--halloween {
+  animation: seasonal-loader-pumpkin-bob 1.5s ease-in-out infinite;
+}
+
+.seasonal-loader__symbol--deepavali {
+  animation: seasonal-loader-diya-glow 1.4s ease-in-out infinite;
+}
+
+.seasonal-loader__new-year {
+  display: flex;
+  align-items: center;
+  color: #f6c453;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  animation: seasonal-loader-clock-pulse 1.8s ease-in-out infinite;
+}
+
+.seasonal-ticker__new-year-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 2px;
+  color: #0b0d12;
+  vertical-align: middle;
+}
+
+.seasonal-ticker__new-year-icons svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
 }
 
 .seasonal-loader__tree {
@@ -721,36 +791,55 @@ body {
   to { transform: rotate(360deg); }
 }
 
-.seasonal-easter-egg {
-  position: fixed;
-  z-index: 46;
-  top: 96px;
-  right: 18px;
-  display: grid;
-  width: 38px;
-  height: 38px;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--season-primary, #35c7c1) 34%, transparent);
-  border-radius: 50%;
-  background: rgba(11, 13, 18, 0.72);
-  color: var(--season-primary, #35c7c1);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+@keyframes seasonal-loader-icon-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-7px) rotate(2deg); }
 }
 
-.seasonal-easter-egg__feedback {
-  position: absolute;
-  top: 44px;
-  right: 0;
-  width: max-content;
-  max-width: 220px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 999px;
-  background: rgba(11, 13, 18, 0.92);
-  padding: 7px 10px;
-  color: #f1f5f9;
-  font-size: 11px;
+@keyframes seasonal-loader-lion-pride {
+  0%, 100% { transform: translateY(0) rotate(-3deg) scale(1); }
+  50% { transform: translateY(-5px) rotate(3deg) scale(1.06); }
+}
+
+@keyframes seasonal-loader-heartbeat {
+  0%, 100% { transform: scale(1); }
+  15%, 35% { transform: scale(1.12); }
+  25%, 45% { transform: scale(0.98); }
+  60% { transform: scale(1.06); }
+}
+
+@keyframes seasonal-loader-lotus-bloom {
+  0%, 100% { transform: scale(0.96) rotate(-3deg); }
+  50% { transform: scale(1.14) rotate(3deg); }
+}
+
+@keyframes seasonal-loader-sun-turn {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes seasonal-loader-lantern-sway {
+  0%, 100% { transform: rotate(-8deg) translateY(0); }
+  50% { transform: rotate(8deg) translateY(-4px); }
+}
+
+@keyframes seasonal-loader-elephant-sway {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-4px) rotate(3deg); }
+}
+
+@keyframes seasonal-loader-pumpkin-bob {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.05); }
+}
+
+@keyframes seasonal-loader-diya-glow {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 3px rgba(255, 190, 65, 0.2)); }
+  50% { transform: scale(1.08); filter: drop-shadow(0 0 12px rgba(255, 190, 65, 0.8)); }
+}
+
+@keyframes seasonal-loader-clock-pulse {
+  0%, 100% { transform: scale(1); text-shadow: 0 0 8px rgba(246, 196, 83, 0.25); }
+  50% { transform: scale(1.1); text-shadow: 0 0 18px rgba(246, 196, 83, 0.85); }
 }
 
 @media (max-width: 767px) {
@@ -764,19 +853,21 @@ body {
     padding: 20px;
   }
 
-  .seasonal-easter-egg {
-    top: 18px;
-    right: 12px;
-  }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
   .seasonal-ticker,
-  .seasonal-loader__mark,
-  .seasonal-loader__snowflake {
+  .seasonal-loader__mark {
     animation: none;
   }
+
+  .seasonal-loader__mark .seasonal-loader__snowflake,
+  .seasonal-loader__mark .seasonal-loader__tree,
+  .seasonal-loader__mark .seasonal-loader__symbol,
+  .seasonal-loader__mark .seasonal-loader__new-year {
+    animation: none;
+  }
+
 }
 
 .hero-wave {

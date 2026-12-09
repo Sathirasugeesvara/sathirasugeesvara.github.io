@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import SeasonalLoader from '../seasonal/SeasonalLoader'
 import { useSeasonalTheme } from '../seasonal/SeasonalProvider'
 
-const MINIMUM_LOADING_TIME = 450
+const MINIMUM_LOADING_TIME = 1000
 const EXIT_ANIMATION_TIME = 250
 
 export default function PageLoader() {

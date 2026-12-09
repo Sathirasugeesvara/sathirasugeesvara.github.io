@@ -19,17 +19,17 @@ export const FESTIVAL_CONFIG = {
     colors: ['#fff2a8', '#f6c453', '#35c7c1'],
   },
   independence: {
-    name: 'Independence Day', label: 'INDEPENDENCE DAY', emoji: '🇱🇰',
+    name: 'Independence Day', label: 'INDEPENDENCE DAY', emoji: '🦁',
     loaderText: 'Celebrating Sri Lanka...',
     colors: ['#d9a441', '#ff7a45', '#5b91ff'],
   },
   valentines: {
-    name: "Valentine's Day", label: "VALENTINE'S DAY", emoji: '♥',
+    name: "Valentine's Day", label: "VALENTINE'S DAY", emoji: '❤️',
     loaderText: 'A little love is on the way...',
     colors: ['#ffb3c7', '#ff4d6d', '#b5179e'],
   },
   avurudu: {
-    name: 'Sinhala & Tamil New Year', label: 'AVURUDU SEASON', emoji: '🌺',
+    name: 'Sinhala & Tamil New Year', label: 'AVURUDU SEASON', emoji: '☀️',
     loaderText: 'A little celebration is on its way...',
     colors: ['#f6c453', '#d45d5d', '#7aa35a'],
   },
@@ -44,7 +44,7 @@ export const FESTIVAL_CONFIG = {
     colors: ['#dceeff', '#78b7e4', '#f8f7ff'],
   },
   esala: {
-    name: 'Esala Perahera', label: 'ESALA PERAHERA', emoji: '✨',
+    name: 'Esala Perahera', label: 'ESALA PERAHERA', emoji: '🐘',
     loaderText: 'Golden moments are loading...',
     colors: ['#ffd166', '#c49a49', '#f4a261'],
   },

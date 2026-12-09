@@ -12,7 +12,15 @@ export default function SeasonalLoader() {
             <span className="seasonal-loader__snowflake">❄</span>
             <span className="seasonal-loader__tree">🎄</span>
           </>
-        ) : activeId === 'birthday' ? '🎂' : activeId === 'halloween' ? '🎃' : activeConfig.emoji}
+        ) : activeId === 'new-year' ? (
+          <span className="seasonal-loader__new-year">
+            01:01
+          </span>
+        ) : (
+          <span className={`seasonal-loader__symbol seasonal-loader__symbol--${activeId}`}>
+            {activeId === 'birthday' ? '🎂' : activeId === 'halloween' ? '🎃' : activeConfig.emoji}
+          </span>
+        )}
       </div>
       <p className="seasonal-loader__text">{activeConfig.loaderText}</p>
     </div>

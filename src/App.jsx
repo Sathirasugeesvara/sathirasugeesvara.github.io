@@ -16,7 +16,6 @@ import CvDownloadOverlay from './components/CvDownloadOverlay'
 import profile from './data/profile'
 import SeasonalEffects from './seasonal/SeasonalEffects'
 import FestivalController from './seasonal/FestivalController'
-import EasterEggs from './seasonal/EasterEggs'
 
 const MIN_CV_DOWNLOAD_ANIMATION_TIME = 1000
 
@@ -96,7 +95,6 @@ export default function App() {
         open={festivalSettingsOpen}
         onOpenChange={setFestivalSettingsOpen}
       />
-      <EasterEggs />
       <ComputerCursor />
       <AnimatePresence>
         {cvDownload && (

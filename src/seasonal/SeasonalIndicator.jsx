@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { LuCalendarDays, LuPartyPopper } from 'react-icons/lu'
 import { useSeasonalTheme } from './SeasonalProvider'
 
 export default function SeasonalIndicator() {
@@ -18,27 +19,38 @@ export default function SeasonalIndicator() {
     'Sinhala & Tamil New Year': 'Avurudu',
   }[activeConfig.name] || activeConfig.name
 
-  const actionMessage = activeId === 'birthday'
-    ? 'CLICK FOR PARTY EFFECTS'
-    : activeId === 'christmas'
-      ? 'MERRY CHRISTMAS'
-      : 'CELEBRATING TOGETHER'
+  const actionMessage = activeId === 'christmas'
+    ? 'MERRY CHRISTMAS'
+    : 'CELEBRATING TOGETHER'
   const eventMessage = activeId === 'birthday'
     ? 'MY BIRTHDAY · FEBRUARY 3'
-    : displayName
-  const celebrationMessage = activeId === 'birthday'
-    ? 'PARTY MODE BOOSTED'
-    : 'SNOWFALL BOOSTED'
-  const tickerMessage = `${activeConfig.emoji}  ${eventMessage}  ·  ${isCelebrating ? celebrationMessage : 'NOW CELEBRATING'}  ·  ${actionMessage}`
+    : activeId === 'new-year'
+      ? 'NEW YEAR CELEBRATION · JANUARY 1'
+      : displayName
+  const celebrationMessage = 'SNOWFALL BOOSTED'
+  const tickerEmoji = activeId === 'avurudu'
+    ? `${activeConfig.emoji} 🍩 🍘 🍚`
+    : activeConfig.emoji
+  const tickerIcon = activeId === 'new-year'
+    ? (
+      <span className="seasonal-ticker__new-year-icons">
+        <LuPartyPopper aria-hidden="true" />
+        <LuCalendarDays aria-hidden="true" />
+      </span>
+    )
+    : tickerEmoji
+  const tickerMessage = `${eventMessage}  ·  ${isCelebrating ? celebrationMessage : 'NOW CELEBRATING'}  ·  ${actionMessage}`
   const tickerContent = (
     <span className="seasonal-ticker__track" aria-hidden="true">
       {Array.from({ length: 16 }, (_, index) => (
-        <span className="seasonal-ticker__message" key={index}>{tickerMessage}</span>
+        <span className="seasonal-ticker__message" key={index}>
+          {tickerIcon}{'  '}{tickerMessage}
+        </span>
       ))}
     </span>
   )
 
-  if (!['christmas', 'birthday'].includes(activeId)) {
+  if (activeId !== 'christmas') {
     return (
       <span
         className="seasonal-ticker"
@@ -53,11 +65,7 @@ export default function SeasonalIndicator() {
 
   const handleClick = () => {
     if (preferences.animations) {
-      if (activeId === 'christmas') {
-        window.dispatchEvent(new Event('portfolio-alive-snow-boost'))
-      } else {
-        window.dispatchEvent(new Event('portfolio-alive-burst'))
-      }
+      window.dispatchEvent(new Event('portfolio-alive-snow-boost'))
       setIsCelebrating(true)
       window.clearTimeout(celebrationTimerRef.current)
       celebrationTimerRef.current = window.setTimeout(() => setIsCelebrating(false), 1600)

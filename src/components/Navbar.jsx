@@ -145,7 +145,7 @@ export default function Navbar({ onDownloadCv, onToggleSettings, settingsOpen })
               : 'bg-transparent'
           }`}
       >
-        <div className="section flex h-[68px] items-center justify-between gap-3 md:gap-5">
+        <div className="section flex h-[68px] items-center justify-between gap-3 md:gap-3 lg:gap-5">
           <a
             href="#home"
             onClick={closeMenu}
@@ -181,8 +181,8 @@ export default function Navbar({ onDownloadCv, onToggleSettings, settingsOpen })
                 onClick={() => setActive(link.id)}
                 aria-current={active === link.id ? 'location' : undefined}
                 className={`whitespace-nowrap rounded-full
-                  px-3.5 py-2.5 lg:px-4
-                  font-display text-sm
+                  px-2 py-2 lg:px-4 lg:py-2.5
+                  font-display text-xs lg:text-sm
                   transition-all duration-300 ${
                     active === link.id
                       ? 'bg-accent text-base shadow-md shadow-accent/20'
@@ -199,7 +199,7 @@ export default function Navbar({ onDownloadCv, onToggleSettings, settingsOpen })
               aria-expanded={settingsOpen}
               aria-controls="festival-settings-panel"
               className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full
-                px-3.5 py-2.5 lg:px-4 font-display text-sm transition-all duration-300 ${
+                px-2 py-2 lg:px-4 lg:py-2.5 font-display text-xs lg:text-sm transition-all duration-300 ${
                   settingsOpen
                     ? 'bg-accent text-base shadow-md shadow-accent/20'
                     : 'text-ink hover:bg-white/10 hover:text-white'
