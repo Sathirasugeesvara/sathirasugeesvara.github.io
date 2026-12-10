@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { LuCalendarDays, LuPartyPopper } from 'react-icons/lu'
 import { useSeasonalTheme } from './SeasonalProvider'
 
 export default function SeasonalIndicator() {
@@ -24,21 +23,12 @@ export default function SeasonalIndicator() {
     : 'CELEBRATING TOGETHER'
   const eventMessage = activeId === 'birthday'
     ? 'MY BIRTHDAY · FEBRUARY 3'
-    : activeId === 'new-year'
-      ? 'NEW YEAR CELEBRATION · JANUARY 1'
-      : displayName
+    : displayName
   const celebrationMessage = 'SNOWFALL BOOSTED'
   const tickerEmoji = activeId === 'avurudu'
     ? `${activeConfig.emoji} 🍩 🍘 🍚`
     : activeConfig.emoji
-  const tickerIcon = activeId === 'new-year'
-    ? (
-      <span className="seasonal-ticker__new-year-icons">
-        <LuPartyPopper aria-hidden="true" />
-        <LuCalendarDays aria-hidden="true" />
-      </span>
-    )
-    : tickerEmoji
+  const tickerIcon = tickerEmoji
   const tickerMessage = `${eventMessage}  ·  ${isCelebrating ? celebrationMessage : 'NOW CELEBRATING'}  ·  ${actionMessage}`
   const tickerContent = (
     <span className="seasonal-ticker__track" aria-hidden="true">

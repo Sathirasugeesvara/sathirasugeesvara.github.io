@@ -16,7 +16,11 @@ function readPreferences() {
   try {
     const savedPreferences = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')
     delete savedPreferences.music
-    return { ...defaultPreferences, ...savedPreferences }
+    const preferences = { ...defaultPreferences, ...savedPreferences }
+    if (!FESTIVAL_CONFIG[preferences.festival]) {
+      preferences.festival = defaultPreferences.festival
+    }
+    return preferences
   } catch {
     return defaultPreferences
   }
