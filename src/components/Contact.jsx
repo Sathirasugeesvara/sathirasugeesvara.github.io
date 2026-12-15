@@ -1,14 +1,9 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import emailjs from '@emailjs/browser'
 import { FaGithub, FaLinkedin, FaWhatsapp } from 'react-icons/fa'
 import { HiOutlineMail } from 'react-icons/hi'
 import profile from '../data/profile'
 import Reveal from './Reveal'
-
-const SERVICE_ID = 'service_o6666hh'
-const TEMPLATE_ID = 'template_c1a688j'
-const PUBLIC_KEY = '5yGFubHnnorTtOUmY'
 
 const fieldVariant = {
   hidden: { opacity: 0, y: 16 },
@@ -24,21 +19,55 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    setStatus('sending')
-    const form = e.target
+    const form = e.currentTarget
 
-    emailjs
-      .send(SERVICE_ID, TEMPLATE_ID, {
-        name: form.name.value,
-        email: form.email.value,
-        subject: form.subject.value,
-        message: form.message.value,
-      }, { publicKey: PUBLIC_KEY })
-      .then(() => {
+    if (!form.checkValidity()) {
+      setStatus('invalid')
+      form.querySelector(':invalid')?.focus()
+      return
+    }
+
+    setStatus('sending')
+    const formData = new FormData(form)
+    const name = String(formData.get('name') || '').trim()
+    const email = String(formData.get('email') || '').trim()
+    const subject = String(formData.get('subject') || '').trim()
+    const message = String(formData.get('message') || '').trim()
+
+    if (!name || !email || !subject || !message) {
+      setStatus('invalid')
+      return
+    }
+
+    fetch(`https://formsubmit.co/ajax/${encodeURIComponent(profile.email)}`, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        name,
+        email,
+        subject,
+        message,
+        _subject: `Portfolio message: ${subject}`,
+        _replyto: email,
+        _template: 'table',
+        _captcha: 'false',
+      }),
+    })
+      .then(async (response) => {
+        const result = await response.json().catch(() => null)
+        if (!response.ok || result?.success === false) {
+          throw new Error(result?.message || `Form submission failed: ${response.status}`)
+        }
         setStatus('sent')
         form.reset()
       })
-      .catch(() => setStatus('error'))
+      .catch((error) => {
+        console.error('Contact form submission failed:', error)
+        setStatus('error')
+      })
   }
 
   return (
@@ -78,7 +107,11 @@ export default function Contact() {
 
         <motion.form
           onSubmit={handleSubmit}
-          className="flex flex-col gap-4"
+          noValidate
+          onChange={() => {
+            if (status !== 'idle' && status !== 'sending') setStatus('idle')
+          }}
+          className="contact-form flex flex-col gap-4"
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.2 }}
@@ -102,8 +135,28 @@ export default function Contact() {
             {status === 'sending' ? 'Sending…' : 'Send message'}
           </motion.button>
 
-          {status === 'sent' && <p className="text-sm text-accent">Message sent — I'll get back to you soon.</p>}
-          {status === 'error' && <p className="text-sm text-red-400">Something went wrong. Try emailing me directly instead.</p>}
+          <div aria-live="polite">
+            {status === 'sent' && (
+              <p className="text-sm text-accent">Message sent — I'll get back to you soon.</p>
+            )}
+            {status === 'invalid' && (
+              <p className="text-sm text-amber-300">
+                Please complete all fields and enter a valid email address.
+              </p>
+            )}
+            {status === 'error' && (
+              <p className="text-sm text-red-400">
+                Something went wrong.{' '}
+                <a
+                  href={profile.socials.email}
+                  className="underline underline-offset-2 hover:text-red-300"
+                >
+                  Email me directly
+                </a>{' '}
+                instead.
+              </p>
+            )}
+          </div>
         </motion.form>
       </div>
     </section>

@@ -8,6 +8,21 @@ html {
 
 body {
   @apply bg-base text-ink font-body antialiased;
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
 }
 
 ::selection {
@@ -31,6 +46,18 @@ body {
 
 .section {
   @apply max-w-content mx-auto px-6 md:px-10;
+}
+
+.contact-form input:-webkit-autofill,
+.contact-form input:-webkit-autofill:hover,
+.contact-form input:-webkit-autofill:focus,
+.contact-form textarea:-webkit-autofill,
+.contact-form textarea:-webkit-autofill:hover,
+.contact-form textarea:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f1f5f9;
+  caret-color: #f1f5f9;
+  box-shadow: 0 0 0 1000px #141820 inset;
+  transition: background-color 9999s ease-out;
 }
 
 .heading-eyebrow {
@@ -943,6 +970,36 @@ body {
 }
 
 @media (max-width: 640px) {
+  .section {
+    padding-inline: 16px;
+  }
+
+  #contact,
+  #about,
+  #skills,
+  #projects,
+  #journey {
+    overflow-wrap: anywhere;
+  }
+
+  #home .hero-content {
+    padding-top: 96px;
+    padding-bottom: 112px;
+  }
+
+  .hero-actions {
+    width: 100%;
+  }
+
+  .hero-actions a {
+    max-width: 100%;
+  }
+
+  .hero-meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .hero-role {
     margin-top: 16px;
     padding-left: 12px;

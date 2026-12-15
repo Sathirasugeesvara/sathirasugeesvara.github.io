@@ -17,26 +17,26 @@ export default function CvDownloadOverlay({ status, progress, onClose }) {
       aria-modal="true"
       aria-labelledby="cv-download-title"
     >
-      <div className="absolute inset-0 bg-[#07040f]/65 backdrop-blur-xl" />
+      <div className="absolute inset-0 bg-base/65 backdrop-blur-xl" />
       <motion.div
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(139, 92, 246, 0.34), transparent 58%)',
+            'radial-gradient(ellipse at center, rgba(53, 199, 193, 0.34), transparent 58%)',
         }}
         animate={reduceMotion ? { opacity: 0.7 } : { opacity: [0.45, 0.8, 0.45], scale: [1, 1.12, 1] }}
         transition={{ duration: 4, repeat: reduceMotion ? 0 : Infinity, ease: 'easeInOut' }}
       />
 
       <motion.div
-        className="relative w-full max-w-sm overflow-hidden rounded-3xl border border-violet-300/25 bg-[#100d1c]/95 p-7 text-center shadow-[0_25px_100px_rgba(124,58,237,0.35)] backdrop-blur-2xl sm:p-9"
+        className="relative w-full max-w-sm overflow-hidden rounded-3xl border border-accent/25 bg-base-panel/95 p-7 text-center shadow-[0_25px_100px_rgba(53,199,193,0.24)] backdrop-blur-2xl sm:p-9"
         initial={{ opacity: 0, y: 20, scale: 0.94 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 12, scale: 0.97 }}
         transition={{ type: 'spring', stiffness: 280, damping: 24 }}
       >
         <motion.div
-          className="pointer-events-none absolute -right-16 -top-20 h-40 w-40 rounded-full bg-violet-500/20 blur-3xl"
+          className="pointer-events-none absolute -right-16 -top-20 h-40 w-40 rounded-full bg-accent/20 blur-3xl"
           animate={reduceMotion ? { opacity: 0.6 } : { scale: [1, 1.25, 1], opacity: [0.4, 0.9, 0.4] }}
           transition={{ duration: 3, repeat: reduceMotion ? 0 : Infinity, ease: 'easeInOut' }}
         />
@@ -46,20 +46,20 @@ export default function CvDownloadOverlay({ status, progress, onClose }) {
             <>
               <motion.span
                 aria-hidden="true"
-                className="absolute inset-0 rounded-full border border-dashed border-violet-300/35"
+                className="absolute inset-0 rounded-full border border-dashed border-accent/35"
                 animate={reduceMotion ? { rotate: 0 } : { rotate: 360 }}
                 transition={{ duration: 12, repeat: reduceMotion ? 0 : Infinity, ease: 'linear' }}
               />
               <motion.span
                 aria-hidden="true"
-                className="absolute inset-[6px] rounded-full border border-r-transparent border-t-fuchsia-300/70 border-b-transparent border-l-violet-200/50"
+                className="absolute inset-[6px] rounded-full border border-r-transparent border-t-accent-bright/70 border-b-transparent border-l-white/50"
                 animate={reduceMotion ? { rotate: 0 } : { rotate: -360 }}
                 transition={{ duration: 5, repeat: reduceMotion ? 0 : Infinity, ease: 'linear' }}
               />
             </>
           )}
           <motion.div
-            className="grid h-14 w-14 place-items-center rounded-full border border-violet-200/20 bg-gradient-to-br from-violet-300/20 to-fuchsia-400/10 text-violet-100 shadow-[0_0_34px_rgba(139,92,246,0.28)]"
+            className="grid h-14 w-14 place-items-center rounded-full border border-accent/20 bg-gradient-to-br from-accent/20 to-accent-bright/10 text-accent-bright shadow-[0_0_34px_rgba(53,199,193,0.28)]"
             animate={reduceMotion || isComplete || hasError ? { y: 0, scale: 1 } : { y: [0, -4, 0], scale: [1, 1.04, 1] }}
             transition={{ duration: 2.2, repeat: reduceMotion || isComplete || hasError ? 0 : Infinity, ease: 'easeInOut' }}
           >
@@ -84,7 +84,7 @@ export default function CvDownloadOverlay({ status, progress, onClose }) {
         <h2 id="cv-download-title" className="relative font-display text-xl font-semibold text-white">
           {isComplete ? 'CV downloaded' : hasError ? 'Download failed' : 'Downloading your CV'}
         </h2>
-        <p className="relative mt-2 min-h-6 text-sm text-violet-100/70" aria-live="polite">
+        <p className="relative mt-2 min-h-6 text-sm text-ink-muted" aria-live="polite">
           {isComplete
             ? 'Your file is ready.'
             : hasError
@@ -96,13 +96,13 @@ export default function CvDownloadOverlay({ status, progress, onClose }) {
 
         {!hasError && (
           <div className="relative mt-7 text-left">
-            <div className="mb-2 flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.16em] text-violet-100/50">
+            <div className="mb-2 flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.16em] text-ink-faint">
               <span>Transfer progress</span>
               <motion.span
                 key={progress ?? 'loading'}
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-violet-100/90"
+                className="text-accent-bright"
               >
                 {progress === null ? 'Live' : `${progress}%`}
               </motion.span>
@@ -118,13 +118,13 @@ export default function CvDownloadOverlay({ status, progress, onClose }) {
             >
               {progress === null ? (
                 <motion.div
-                  className="h-full w-2/5 rounded-full bg-gradient-to-r from-violet-400 via-fuchsia-300 to-violet-200 shadow-[0_0_18px_rgba(167,139,250,0.8)]"
+                  className="h-full w-2/5 rounded-full bg-gradient-to-r from-accent-dim via-accent to-accent-bright shadow-[0_0_18px_rgba(95,225,219,0.8)]"
                   animate={reduceMotion ? { x: 0 } : { x: ['-110%', '250%'] }}
                   transition={{ duration: 1.15, repeat: reduceMotion ? 0 : Infinity, ease: 'easeInOut' }}
                 />
               ) : (
                 <motion.div
-                  className="relative h-full rounded-full bg-gradient-to-r from-violet-500 via-violet-300 to-fuchsia-200 shadow-[0_0_18px_rgba(167,139,250,0.8)]"
+                  className="relative h-full rounded-full bg-gradient-to-r from-accent-dim via-accent to-accent-bright shadow-[0_0_18px_rgba(95,225,219,0.8)]"
                   initial={{ width: 0 }}
                   animate={{ width: `${progress}%` }}
                   transition={{ duration: 0.3, ease: 'easeOut' }}
@@ -143,7 +143,7 @@ export default function CvDownloadOverlay({ status, progress, onClose }) {
             type="button"
             onClick={onClose}
             autoFocus
-            className="relative mt-6 rounded-full border border-violet-300/40 px-5 py-2 text-sm text-violet-100 transition-colors hover:border-violet-200 hover:bg-violet-300/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
+            className="relative mt-6 rounded-full border border-accent/40 px-5 py-2 text-sm text-accent transition-colors hover:border-accent hover:bg-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             Close
           </button>
