@@ -4,12 +4,16 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  overscroll-behavior-y: none;
 }
 
 body {
   @apply bg-base text-ink font-body antialiased;
   min-width: 320px;
   overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
 }
 
 *,
@@ -327,8 +331,10 @@ canvas {
   z-index: 4;
   width: 100%;
   height: 100%;
-  opacity: 1;
   pointer-events: none;
+  contain: strict;
+  transform: translateZ(0);
+  opacity: 1;
   transition: opacity 850ms ease;
 }
 

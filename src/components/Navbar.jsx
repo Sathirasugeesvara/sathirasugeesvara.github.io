@@ -36,14 +36,25 @@ export default function Navbar({ onDownloadCv, onToggleSettings, settingsOpen })
 
   // Detect scrolling
   useEffect(() => {
+    let frame = 0
     const onScroll = () => {
-      setScrolled(window.scrollY > 20)
+      if (frame) return
+      frame = window.requestAnimationFrame(() => {
+        frame = 0
+        setScrolled((current) => {
+          const next = window.scrollY > 20
+          return current === next ? current : next
+        })
+      })
     }
 
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
 
-    return () => window.removeEventListener('scroll', onScroll)
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [])
 
   // Track the active section
@@ -76,8 +87,14 @@ export default function Navbar({ onDownloadCv, onToggleSettings, settingsOpen })
     }
 
     let scrollEndTimeout
+    let scrollFrame = 0
     const onScroll = () => {
-      updateActiveSection()
+      if (!scrollFrame) {
+        scrollFrame = window.requestAnimationFrame(() => {
+          scrollFrame = 0
+          updateActiveSection()
+        })
+      }
       window.clearTimeout(scrollEndTimeout)
 
       if (pendingMobileSection.current) {
@@ -93,6 +110,7 @@ export default function Navbar({ onDownloadCv, onToggleSettings, settingsOpen })
     window.addEventListener('resize', updateActiveSection)
 
     return () => {
+      if (scrollFrame) window.cancelAnimationFrame(scrollFrame)
       window.clearTimeout(scrollEndTimeout)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', updateActiveSection)

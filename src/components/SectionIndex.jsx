@@ -17,10 +17,18 @@ export default function SectionIndex() {
       .map((s) => document.getElementById(s.id))
       .filter(Boolean)
 
+    let frame = 0
+    let activeIndex = 'home'
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id)
+          if (entry.isIntersecting) activeIndex = entry.target.id
+        })
+
+        if (frame) return
+        frame = window.requestAnimationFrame(() => {
+          frame = 0
+          setActive((current) => current === activeIndex ? current : activeIndex)
         })
       },
       { rootMargin: '-45% 0px -45% 0px', threshold: 0 }

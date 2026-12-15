@@ -104,7 +104,7 @@ export default function SeasonalEffects() {
     }
 
     resize()
-    const baseCount = width < 768 ? 48 : 96
+    const baseCount = width < 768 ? 32 : 64
     for (let i = 0; i < baseCount; i += 1) {
       particles.push(makeSnowflake())
     }
