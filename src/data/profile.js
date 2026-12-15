@@ -1,4 +1,6 @@
 // Edit this file to update your core identity info across the whole site.
+import projects from './projects'
+
 const profile = {
   name: 'Sathira Sugeesvara',
   firstName: 'Sathira',
@@ -30,7 +32,7 @@ const profile = {
     tiktok: 'https://www.tiktok.com/@sathirasugeesvara',
   },
   stats: [
-    { value: '5+', label: 'Projects shipped' },
+    { value: `${projects.length}+`, label: 'Projects shipped' },
     { value: 'Ongoing', label: 'Learning' },
     { value: 'Always', label: 'Curious' },
   ],
