@@ -15,7 +15,9 @@ export default function PageLoader() {
     const previousOverflow = document.documentElement.style.overflow
     let finishTimer
     let removeTimer
+    let fallbackTimer
     let isScrollLocked = true
+    let hasFinishedLoading = false
 
     document.documentElement.style.overflow = 'hidden'
 
@@ -27,6 +29,11 @@ export default function PageLoader() {
     }
 
     const finishLoading = () => {
+      if (hasFinishedLoading) return
+      hasFinishedLoading = true
+      window.clearTimeout(fallbackTimer)
+      window.removeEventListener('load', finishLoading)
+
       const remainingTime = Math.max(
         0,
         MINIMUM_LOADING_TIME - (Date.now() - startedAt),
@@ -48,12 +55,14 @@ export default function PageLoader() {
       finishLoading()
     } else {
       window.addEventListener('load', finishLoading, { once: true })
+      fallbackTimer = window.setTimeout(finishLoading, 6000)
     }
 
     return () => {
       window.removeEventListener('load', finishLoading)
       window.clearTimeout(finishTimer)
       window.clearTimeout(removeTimer)
+      window.clearTimeout(fallbackTimer)
       restoreScroll()
     }
   }, [])

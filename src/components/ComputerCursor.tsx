@@ -14,7 +14,7 @@ export default function ComputerCursor() {
 
     let width = window.innerWidth
     let height = window.innerHeight
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
     const pointer = { x: width / 2, y: height / 2, prevX: width / 2, prevY: height / 2, visible: false }
     const computer = { x: pointer.x, y: pointer.y, angle: 0, scale: 1, opacity: 0 }
     const codeParticles: Array<{
@@ -33,6 +33,7 @@ export default function ComputerCursor() {
     let reaction: { type: 'shake' | 'flip'; start: number } | null = null
     let isHoveringInteractive = false
     let frame = 0
+    let lastFrameTime = 0
 
     const resize = () => {
       width = window.innerWidth
@@ -116,6 +117,15 @@ export default function ComputerCursor() {
     }
 
     const draw = (time: number) => {
+      if (document.hidden) {
+        frame = 0
+        return
+      }
+      if (time - lastFrameTime < 16.67) {
+        frame = window.requestAnimationFrame(draw)
+        return
+      }
+      lastFrameTime = time
       frame = window.requestAnimationFrame(draw)
       context.clearRect(0, 0, width, height)
 
@@ -236,12 +246,23 @@ export default function ComputerCursor() {
       context.restore()
     }
 
+    const handleVisibility = () => {
+      if (document.hidden) {
+        window.cancelAnimationFrame(frame)
+        frame = 0
+      } else if (!frame) {
+        lastFrameTime = 0
+        frame = window.requestAnimationFrame(draw)
+      }
+    }
+
     resize()
     window.addEventListener('resize', resize, { passive: true })
     window.addEventListener('pointermove', onPointerMove, { passive: true })
     window.addEventListener('pointerdown', onPointerDown, { passive: true })
     document.addEventListener('pointerleave', onPointerLeave, { passive: true })
     document.addEventListener('pointerover', onPointerOver, { passive: true })
+    document.addEventListener('visibilitychange', handleVisibility)
     frame = window.requestAnimationFrame(draw)
 
     return () => {
@@ -251,6 +272,7 @@ export default function ComputerCursor() {
       window.removeEventListener('pointerdown', onPointerDown)
       document.removeEventListener('pointerleave', onPointerLeave)
       document.removeEventListener('pointerover', onPointerOver)
+      document.removeEventListener('visibilitychange', handleVisibility)
     }
   }, [])
 

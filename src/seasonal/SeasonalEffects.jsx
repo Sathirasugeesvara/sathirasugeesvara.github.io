@@ -21,7 +21,7 @@ export default function SeasonalEffects() {
     const particles = []
 
     const resize = () => {
-      const ratio = Math.min(window.devicePixelRatio || 1, 1.5)
+      const ratio = Math.min(window.devicePixelRatio || 1, 1)
       width = window.innerWidth
       height = window.innerHeight
       canvas.width = width * ratio
@@ -104,7 +104,7 @@ export default function SeasonalEffects() {
     }
 
     resize()
-    const baseCount = width < 768 ? 76 : 148
+    const baseCount = width < 768 ? 48 : 96
     for (let i = 0; i < baseCount; i += 1) {
       particles.push(makeSnowflake())
     }
@@ -131,7 +131,12 @@ export default function SeasonalEffects() {
 
     const drawSnow = (time) => {
       if (document.hidden) return
-      const delta = previousTime ? Math.min((time - previousTime) / 16.67, 2) : 1
+      const elapsed = previousTime ? time - previousTime : 33.34
+      if (elapsed < 33.34) {
+        frame = window.requestAnimationFrame(drawSnow)
+        return
+      }
+      const delta = Math.min(elapsed / 16.67, 2)
       previousTime = time
       const wind = Math.sin(time * 0.00028) * 0.42
         + Math.sin(time * 0.00073) * 0.12
